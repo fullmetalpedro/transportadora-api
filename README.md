@@ -81,3 +81,16 @@ Os valores são constantes de classe em `app/models/carga.py` e `app/models/clie
 | RN05 | Carga refrigerada exige temperatura de transporte | entre −25 °C e 8 °C | setter `temperatura` |
 | RN06 | Cliente tem CPF ou CNPJ, sem repetir | 11 ou 14 dígitos; repetido = 409 | setter `documento` + controller |
 | RN07 | Descrição da carga e nome do cliente não podem ser vazios | — | setters |
+
+---
+
+## Diagrama de classes
+
+![diagrama](docs/diagrama-classes.png)
+
+- **Classe abstrata:** `Carga(ABC)` com `@abstractmethod custo(km)`. `Carga(...)` dá `TypeError`.
+- **Herança:** `Comum`, `Fragil` e `Refrigerada` chamam `super().__init__()`.
+- **Polimorfismo:** `frete.valor_total()` chama `carga.custo(km)` sem saber o tipo.
+  O dicionário `TIPOS_CARGA` transforma o texto do JSON na classe certa, sem `if`.
+- **Encapsulamento:** atributos protegidos (`_peso_kg`) e `@property` com setter que valida.
+- **Composição:** `Frete` guarda o objeto `Carga` (que é salvo dentro do frete) e o objeto `Cliente`.

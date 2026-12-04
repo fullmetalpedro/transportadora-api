@@ -1,0 +1,62 @@
+classDiagram
+    direction TB
+    class Carga {
+        <<abstract>>
+        #str _descricao
+        #float _peso_kg
+        +PRECO_POR_KM = 2.50
+        +PRECO_POR_KG = 0.40
+        +TIPO
+        +PESO_MAXIMO
+        +descricao «property»
+        +peso_kg «property»
+        +custo_base(km) float
+        +custo(km)* float
+        +e_do_tipo(tipo) bool
+        +para_dicionario() dict
+    }
+    class Comum {
+        +TIPO = comum
+        +PESO_MAXIMO = 3000
+        +custo(km) float
+    }
+    class Fragil {
+        #float _valor_declarado
+        +TIPO = fragil
+        +PESO_MAXIMO = 500
+        +PERCENTUAL_SEGURO = 0.03
+        +valor_declarado «property»
+        +seguro() float
+        +custo(km) float
+    }
+    class Refrigerada {
+        #float _temperatura
+        +TIPO = refrigerada
+        +PESO_MAXIMO = 1500
+        +TAXA_REFRIGERACAO = 150.00
+        +temperatura «property»
+        +custo(km) float
+    }
+    class Cliente {
+        #int _id
+        #str _nome
+        #str _documento
+        +nome «property»
+        +documento «property»
+        +tem_documento(doc) bool
+    }
+    class Frete {
+        #int _id
+        #Carga _carga
+        #Cliente _cliente
+        #float _distancia_km
+        +distancia_km «property»
+        +valor_total() float
+        +e_do_tipo(tipo) bool
+        +para_dicionario() dict
+    }
+    Carga <|-- Comum
+    Carga <|-- Fragil
+    Carga <|-- Refrigerada
+    Frete "1" *-- "1" Carga : transporta
+    Frete "0..*" --> "1" Cliente : contratado por
