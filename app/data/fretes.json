@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "cliente_id": 1,
+    "distancia_km": 120,
+    "carga": {
+      "tipo": "refrigerada",
+      "descricao": "Laticínios",
+      "peso_kg": 800,
+      "temperatura": 4
+    }
+  },
+  {
+    "id": 2,
+    "cliente_id": 2,
+    "distancia_km": 45,
+    "carga": {
+      "tipo": "fragil",
+      "descricao": "Taças de cristal",
+      "peso_kg": 40,
+      "valor_declarado": 3000
+    }
+  },
+  {
+    "id": 3,
+    "cliente_id": 3,
+    "distancia_km": 300,
+    "carga": {
+      "tipo": "comum",
+      "descricao": "Sacos de adubo",
+      "peso_kg": 1200
+    }
+  },
+  {
+    "id": 4,
+    "cliente_id": 1,
+    "distancia_km": 80,
+    "carga": {
+      "tipo": "comum",
+      "descricao": "Caixas de bebida",
+      "peso_kg": 900
+    }
+  }
+]

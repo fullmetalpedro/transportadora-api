@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "nome": "Mercado Bom Preço Ltda",
+    "documento": "12345678000190"
+  },
+  {
+    "id": 2,
+    "nome": "Ana Souza",
+    "documento": "12345678909"
+  },
+  {
+    "id": 3,
+    "nome": "Floricultura Mogi",
+    "documento": "98765432000110"
+  }
+]
