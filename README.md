@@ -66,3 +66,18 @@ main.py  →  routes/  →  controllers/  →  models/
 A seta aponta só para baixo. Nenhum arquivo de `models/` importa FastAPI, e nenhuma
 regra de negócio fica em `routes/`.
 
+---
+
+## Regras de negócio
+
+Os valores são constantes de classe em `app/models/carga.py` e `app/models/cliente.py`.
+
+| Regra | Descrição | Valor escolhido | Onde mora |
+|---|---|---|---|
+| RN01 | `custo(km)` polimórfico. Base para todos: `km × R$ 2,50 + peso × R$ 0,40` | comum = base; frágil = base + seguro de 3% do valor declarado; refrigerada = base + R$ 150,00 fixos | `custo()` em cada filha |
+| RN02 | Peso máximo por tipo | comum 3.000 kg; frágil 500 kg; refrigerada 1.500 kg | setter `peso_kg` + `PESO_MAXIMO` |
+| RN03 | Distância maior que zero | `km > 0` | setter `distancia_km` e `custo_base()` |
+| RN04 | Carga frágil exige valor declarado | maior que zero | setter `valor_declarado` |
+| RN05 | Carga refrigerada exige temperatura de transporte | entre −25 °C e 8 °C | setter `temperatura` |
+| RN06 | Cliente tem CPF ou CNPJ, sem repetir | 11 ou 14 dígitos; repetido = 409 | setter `documento` + controller |
+| RN07 | Descrição da carga e nome do cliente não podem ser vazios | — | setters |
