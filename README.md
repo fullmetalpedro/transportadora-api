@@ -88,6 +88,8 @@ Os valores são constantes de classe em `app/models/carga.py` e `app/models/clie
 
 ![diagrama](docs/diagrama-classes.png)
 
+Fonte editável: [`docs/diagrama-classes.drawio`](docs/diagrama-classes.drawio) (abrir em app.diagrams.net). Além das classes do modelo, o `.drawio` mostra os controllers, o repositório e as exceções.
+
 - **Classe abstrata:** `Carga(ABC)` com `@abstractmethod custo(km)`. `Carga(...)` dá `TypeError`.
 - **Herança:** `Comum`, `Fragil` e `Refrigerada` chamam `super().__init__()`.
 - **Polimorfismo:** `frete.valor_total()` chama `carga.custo(km)` sem saber o tipo.

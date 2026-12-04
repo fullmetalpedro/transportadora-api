@@ -1,0 +1,117 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="transportadora" name="Diagrama de classes">
+    <mxGraphModel dx="1400" dy="1200" grid="1" gridSize="10" page="1" pageWidth="1300" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cc" value="&lt;p style=&quot;margin:0;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;ClienteController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;#Repositorio _repo&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;+listar() list&lt;br&gt;+buscar_objeto(id) Cliente&lt;br&gt;+criar(dados) dict&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="260" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="fc" value="&lt;p style=&quot;margin:0;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;FreteController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;#Repositorio _repo&lt;br&gt;#ClienteController _clientes&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;+listar(tipo) list&lt;br&gt;+buscar(id) dict&lt;br&gt;+criar(dados) dict&lt;br&gt;+alterar(id, dados) dict&lt;br&gt;+remover(id)&lt;br&gt;+cotacao(id) dict&lt;br&gt;+simular(dados) dict&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="260" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" value="&lt;p style=&quot;margin:0;margin-top:6px;text-align:center;&quot;&gt;&lt;i&gt;«abstract»&lt;/i&gt;&lt;br&gt;&lt;b&gt;Repositorio&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;+listar()*&lt;br&gt;+buscar(id)*&lt;br&gt;+inserir(dados)*&lt;br&gt;+atualizar(id, dados)*&lt;br&gt;+remover(id)*&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="700" y="40" width="240" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="rjson" value="&lt;p style=&quot;margin:0;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;RepositorioJson&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;#Path _caminho&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;+listar() list&lt;br&gt;+buscar(id) dict&lt;br&gt;+inserir(dados) dict&lt;br&gt;+atualizar(id, dados) dict&lt;br&gt;+remover(id) bool&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="700" y="300" width="240" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="frete" value="&lt;p style=&quot;margin:0;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;Frete&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;#int _id&lt;br&gt;#Carga _carga&lt;br&gt;#Cliente _cliente&lt;br&gt;#float _distancia_km&lt;br&gt;+distancia_km «property»&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;+valor_total() float&lt;br&gt;+e_do_tipo(tipo) bool&lt;br&gt;+para_dicionario() dict&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="360" y="360" width="260" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="cliente" value="&lt;p style=&quot;margin:0;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;Cliente&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;#int _id&lt;br&gt;#str _nome&lt;br&gt;#str _documento&lt;br&gt;+nome «property»&lt;br&gt;+documento «property»&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;+tem_documento(doc) bool&lt;br&gt;+para_dicionario() dict&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="260" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="carga" value="&lt;p style=&quot;margin:0;margin-top:6px;text-align:center;&quot;&gt;&lt;i&gt;«abstract»&lt;/i&gt;&lt;br&gt;&lt;b&gt;Carga&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;#str _descricao&lt;br&gt;#float _peso_kg&lt;br&gt;+PRECO_POR_KM = 2.50&lt;br&gt;+PRECO_POR_KG = 0.40&lt;br&gt;+TIPO&lt;br&gt;+PESO_MAXIMO&lt;br&gt;+descricao «property»&lt;br&gt;+peso_kg «property»&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;+custo_base(km) float&lt;br&gt;&lt;i&gt;+custo(km)* float&lt;/i&gt;&lt;br&gt;+e_do_tipo(tipo) bool&lt;br&gt;+para_dicionario() dict&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="360" y="660" width="260" height="306" as="geometry" />
+        </mxCell>
+        <mxCell id="comum" value="&lt;p style=&quot;margin:0;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;Comum&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;+TIPO = comum&lt;br&gt;+PESO_MAXIMO = 3000&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;+custo(km) float&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1020" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="fragil" value="&lt;p style=&quot;margin:0;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;Fragil&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;#float _valor_declarado&lt;br&gt;+TIPO = fragil&lt;br&gt;+PESO_MAXIMO = 500&lt;br&gt;+PERCENTUAL_SEGURO = 0.03&lt;br&gt;+valor_declarado «property»&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;+seguro() float&lt;br&gt;+custo(km) float&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="360" y="1020" width="260" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="refrig" value="&lt;p style=&quot;margin:0;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;Refrigerada&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;#float _temperatura&lt;br&gt;+TIPO = refrigerada&lt;br&gt;+PESO_MAXIMO = 1500&lt;br&gt;+TAXA_REFRIGERACAO = 150.00&lt;br&gt;+temperatura «property»&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0 0 0 6px;&quot;&gt;+custo(km) float&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="680" y="1020" width="260" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="erro" value="&lt;p style=&quot;margin:0;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;ErroNegocio&lt;/b&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="660" width="220" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="nao" value="&lt;p style=&quot;margin:0;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;NaoEncontradoError&lt;/b&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="860" width="180" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="conf" value="&lt;p style=&quot;margin:0;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;ConflitoError&lt;/b&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="940" width="180" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="dado" value="&lt;p style=&quot;margin:0;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;DadoInvalidoError&lt;/b&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="1020" width="180" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="herança" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=12;" edge="1" parent="1" source="comum" target="carga">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="herança" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=12;" edge="1" parent="1" source="fragil" target="carga">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="herança" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=12;" edge="1" parent="1" source="refrig" target="carga">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="herança" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=12;" edge="1" parent="1" source="rjson" target="repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=12;" edge="1" parent="1" source="nao" target="erro">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=12;" edge="1" parent="1" source="conf" target="erro">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=12;" edge="1" parent="1" source="dado" target="erro">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="transporta" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;" edge="1" parent="1" source="frete" target="carga">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7m0" value="1" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;" vertex="1" connectable="0" parent="e7">
+          <mxGeometry x="-0.8" y="0" relative="1" as="geometry">
+            <mxPoint x="10" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7m1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;" vertex="1" connectable="0" parent="e7">
+          <mxGeometry x="0.8" y="0" relative="1" as="geometry">
+            <mxPoint x="10" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="contratado por" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;" edge="1" parent="1" source="frete" target="cliente">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8m0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;" vertex="1" connectable="0" parent="e8">
+          <mxGeometry x="-0.8" y="0" relative="1" as="geometry">
+            <mxPoint x="10" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8m1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;" vertex="1" connectable="0" parent="e8">
+          <mxGeometry x="0.8" y="0" relative="1" as="geometry">
+            <mxPoint x="10" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="usa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;" edge="1" parent="1" source="fc" target="cc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="usa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endSize=12;" edge="1" parent="1" source="cc" target="repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="usa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endSize=12;" edge="1" parent="1" source="fc" target="repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="cria" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endSize=12;" edge="1" parent="1" source="fc" target="frete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="cria" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endSize=12;" edge="1" parent="1" source="cc" target="cliente">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nota" value="&lt;b&gt;Legenda&lt;/b&gt;&lt;br&gt;roxo: models · azul: controllers e repositório · vermelho: exceções&lt;br&gt;◆ composição · ▷ herança · → associação · ⇢ dependência" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="40" width="260" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
