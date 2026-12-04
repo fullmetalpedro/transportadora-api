@@ -96,3 +96,16 @@ Fonte editável: [`docs/diagrama-classes.drawio`](docs/diagrama-classes.drawio) 
   O dicionário `TIPOS_CARGA` transforma o texto do JSON na classe certa, sem `if`.
 - **Encapsulamento:** atributos protegidos (`_peso_kg`) e `@property` com setter que valida.
 - **Composição:** `Frete` guarda o objeto `Carga` (que é salvo dentro do frete) e o objeto `Cliente`.
+
+---
+
+## Erros
+
+| Exceção | Código HTTP | Quando acontece |
+|---|---|---|
+| `NaoEncontradoError` | 404 | frete ou cliente com id que não existe |
+| `ConflitoError` | 409 | cliente com documento já cadastrado |
+| `DadoInvalidoError` | 422 | peso acima do máximo, distância ≤ 0, tipo de carga desconhecido, frágil sem valor declarado, temperatura fora da faixa, documento ou nome inválido |
+| (Pydantic) | 422 | campo faltando ou com tipo errado no JSON |
+
+A tradução fica em `app/routes/erros_http.py`, registrada no `main.py`.
